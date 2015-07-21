@@ -25,38 +25,39 @@ Suppose we want to create a constraint to constrain a line to be horizontal. Her
 
     double parameters[100],constants[100];
 
-point points[100];
-line lines[100];
+    point points[100];
+    line lines[100];
 
-constraint cons[100];
+    constraint cons[100];
 
-parameters[0]=0;// First point X coordinate
-parameters[1]=0;// First point Y coordinate
-parameters[2]=10;// Second point X coordinate
-parameters[3]=2;// Second point Y coordinate
+    parameters[0]=0;// First point X coordinate
+    parameters[1]=0;// First point Y coordinate
+    parameters[2]=10;// Second point X coordinate
+    parameters[3]=2;// Second point Y coordinate
 
-//Define the first point
-points[0].x = &parameters[0]; //Pointer to the X coordinate;
-points[0].y = &parameters[1]; //Pointer to the Y coordinate;
+    //Define the first point
+    points[0].x = &parameters[0]; //Pointer to the X coordinate;
+    points[0].y = &parameters[1]; //Pointer to the Y coordinate;
 
-//Define the second point
-points[1].x = &parameters[2]; //Pointer to the X coordinate;
-points[1].y = &parameters[3]; //Pointer to the Y coordinate;
+    //Define the second point
+    points[1].x = &parameters[2]; //Pointer to the X coordinate;
+    points[1].y = &parameters[3]; //Pointer to the Y coordinate;
 
-//Define the line
-lines[0].point1 = points[0];
-lines[0].point2 = points[1];
+    //Define the line
+    lines[0].point1 = points[0];
+    lines[0].point2 = points[1];
 
-//Define the constraint
-cons[0].type = horizontal; //Make it a horizontal constraint
-cons[0].line1 = lines[0]; 
+    //Define the constraint
+    cons[0].type = horizontal; //Make it a horizontal constraint
+    cons[0].line1 = lines[0]; 
 
 For any constraint we simply define the appropriate parameters for that constraint. Note that only pointers to parameters are used.
 
 NOTE: Every instance of an arc must have a arcRules constraint added to make sure than resulting arcs are valid. Without this constraint added for every arc in the sketch there is no guarantee that the arc center point will be at the center of the arc, DISASTROUS!!!!!
 
-Solve the constraints
+# Solve the constraints
 To solve the sketch simply call the solve function with the appropriate parameters. The solve function takes five parameters as shown below:
 
-results = solve(parameters, numberOfParameters , constraints , numberOfConstraints)  
+    results = solve(parameters, numberOfParameters , constraints , numberOfConstraints)  
+
 The parameters argument is a pointer to the parameter array. The numberOfParameters argument is simply the length of the parameters array. The constraints argument is a pointer to the constraint array. The numberOfConstraints argument is simply the length of the constraint array.
