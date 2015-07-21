@@ -1,14 +1,14 @@
-Introduction
+# Introduction
 Sketch solve is really just intended to be a constraints solving library. I hope that some of you CAD loving people will use the solver in your gui CAD applications. The interface between your applications and sketchsolve will hopefully painless. With only slight modification of sketchsolve from it's current state it will also be able solve assembly constraints for 3d assemblies.
 
-Primatives
+# Primatives
 In the case of a 2d sketch think of a 2d primitives (points, lines, arcs, and circles) as the skeleton of your model. Well I suppose that for a 2d drawing it is the skeleton and the drawing it's self. Points are made of parameters, in this case doubles precision floating point values. Lines are made up of two points. Arcs are made with three points, START point, END point, CENTER point. Circles are made of the CENTER point and the RADIUS parameter. However, in the end all the parameters that make up the points and the Radius of a circle completely define the skeleton. We want to create an array of these parameters that we will manipulate to satisfy the sketch constraints.
 
-Define the constraints
+# Define the constraints
 We also want a way to quickly and easily define the constraint for the solver. For this we will use a structure that is define in the following way:
 
-struct constraint
-{
+    struct constraint
+    {
         int type;
         point point1;
         point point2;
@@ -19,10 +19,11 @@ struct constraint
         arc arc1;
         arc arc2;
         double *parameter; //radius, length, angle etc...
-};
+    };
+
 Suppose we want to create a constraint to constrain a line to be horizontal. Here is some example code:
 
-double parameters[100],constants[100];
+    double parameters[100],constants[100];
 
 point points[100];
 line lines[100];
